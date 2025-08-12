@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Form</title>
+    </head>
+<body>
+    <h2>Data Entry test</h2>
+
+    <form id="formulaire">
+        <label>TOPIC : <input type="text" id="topic" required></label><br><br>
+        <label>DATA ENTRY ZONE : <input type="text" id="data" required></label><br><br>
+        <button type="submit">Add</button>
+    </form>
+
+    <br>
+    <button id="telecharger">Download CSV</button>
+
+    <script>
+
+    let linesCSV = ["Topic,Data"];
+
+        document.getElementById("formulaire").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const topic = document.getElementById("topic").value;
+        const data = document.getElementById("data").value;
+
+
+
+        const line = `"${topic}","${data}"`;
+        linesCSV.push(line);
+        //RESET, POUR ETRE VIDE
+        e.target.reset();
+        });
+
+        document.getElementById("telecharger").addEventListener("click", function() {
+        const fullCSV = linesCSV.join("\n");
+
+        let content = [fullCSV];
+        let options = {     
+            type: "text/csv" 
+        };
+        let fichier = new Blob(content, options);
+
+
+        let link = document.createElement("a");
+        link.href = URL.createObjectURL(fichier);
+        let time = Date.now(); //juust to make each participant unique
+        link.download = "form-TA" + time + ".csv";
+
+        link.click();
+        URL.revokeObjectURL(link.href);
+    });
+</script>
+</body>
+</html>

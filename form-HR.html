@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-editable-select@2.2.5/dist/jquery-editable-select.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery-editable-select@2.2.5/dist/jquery-editable-select.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"> <!-- le truc de fontawesome-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> <!-- le truc zip-->
+
+  <style>
+  body {
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+  }
+
+  button {
+    margin: 5px;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+  }
+  button:hover{
+    background: #003874;
+  }
+
+  .page-principale {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  form {
+    width: 40rem;
+  }
+
+  input, select, textarea {
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: none;
+    background: #e8e8e8;
+
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+  }
+
+  #position{
+    border-radius: 0.5rem;
+    border: none;
+    background: #e8e8e8;
+  }
+  textarea {
+    height: 5rem;
+  }
+
+  .section {
+    margin: 0 0 2rem 0rem;
+  }
+  .preferences{
+    display:flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content:space-around;
+    margin:0;
+  }
+  .grid-2col {
+    margin:0 3rem 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .radio-options-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.5rem 1.5rem;
+
+    align-items:top;
+    margin-bottom: 1rem;
+  }
+
+  .color-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .color-options input[type="radio"] {
+    width:20px;
+    margin: 2px;
+  }
+  .color-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .color-preview {
+    width: 20px;
+    height: 20px;
+
+    display: inline-block;
+  }
+
+
+  #entryList {
+      display: none;
+      list-style: none;
+      padding: 0.5rem;
+
+      margin: 0;
+      background: white;
+      /*border: 1px solid #ccc; */
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 111;
+    }
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .input-color {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
+    border: none;
+  }
+
+  .section-slide-heures {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .slide, .couleur {
+    flex: 1;
+  }
+
+.comments-toggle {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width:fit-content;
+}
+
+.comments-toggle:hover {
+  background: #e0e0e0;
+}
+
+.comments-toggle.active {
+  background: #e8f4ff;
+  border-color: #007bff;
+}
+
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.comments-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 1000;
+}
+
+.comments-popup.show {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.comments-popup-content {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.comments-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.comments-popup-title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.comments-close {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comments-close:hover {
+  background: #c82333;
+}
+
+#globalComments {
+  width: 100%;
+  height: 150px;
+  box-sizing: border-box;
+}
+
+.button-boite{
+  display:flex;
+  flex-direction: row;
+}
+
+.resize{
+  width:fit-content;
+}
+
+  /**/
+</style>
+
+</head>
+<body>
+  <h2>EMPLOYEE FORM</h2>
+  <nav>
+    <a href="form-TA.html">Form TA4</a> |
+    <a href="form-HR.html">Form HR</a> |
+    <a href="form-REG.html">Form REG</a>
+  </nav>
+
+  <!--<div id="commentsToggle" class="comments-toggle">-->
+
+  <!-- </div> -->
+
+<!-- COMMENST not SHOWN automatically, has to be clicked to reveal-->
+<div id="commentsPopup" class="comments-popup">
+  <div class="comments-popup-content">
+    <!--<div class="comments-popup-header">
+      <button class="comments-popup-title"> <i class="fa-regular fa-message"></i> Comments for HR only</button>
+      <button class="comments-close" id="closeCommentsPopup">x</button>
+    </div> -->
+    <textarea id="popupComments" placeholder="Enter your comments here..."></textarea>
+    <div style="margin-top: 1rem; text-align: right;">
+      <button type="button" id="saveComments" style="background: #28a745;">Save</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="entriespopup" class="comments-popup">
+  <div class="comments-popup-content resize">
+    <div class="comments-popup-header">
+      <span class="comments-popup-title">Saved Entries</span>
+      <button class="comments-close" id="closeEntriesPopup">x</button>
+    </div>
+    <ul id="entryList"></ul>
+  </div>
+</div>
+
+
+
+
+
+  <div class="page-principale">
+
+<textarea id="globalComments" placeholder="Comments for HR only" style="display: none; z-index: 15; background: #fff; border: 1px solid #ccc; padding: 0.5rem;">
+</textarea>
+    <form id="form">
+
+      <p><b>General Informations</b></p>
+      <section class="section">
+
+      <div class="grid-2col">
+        <div>
+          <label for="ID">ID</label>
+          <input type="text" id="ID" autocomplete="off" required >
+        </div>
+
+        <div>
+          <label for="Phone">Phone number</label>
+          <input type="text" id="Phone" maxlength="30" autocomplete="off" > <!--la changee-->
+        </div>
+
+        <div>
+          <label for="startDate">Job start date</label>
+          <input type="date" id="startDate"  placeholder="aaaa-mm-jj">
+        </div>
+
+        <div>
+          <label for="position">Position title</label>
+          <select id="position" placeholder="-Select-">
+            <!--<option value="">-Select-</option>-->
+            <option value="Developer">Developer</option>
+            <option value="Manager">Manager</option>
+            <option value="Analyst">Analyst</option>
+          </select>
+        </div>
+      </div>
+
+</section>
+
+
+      <hr>
+      <p><b>Preferences</b></p>
+      <section class="section preferences" >
+
+          <div class="radio-options-grid">
+            <!--<label><i>Workplace amenities</i></label><br> -->
+            <span>Laptop</span>         <input type="checkbox" name="amenity" value="Laptop">
+            <span>Furniture</span>      <input type="checkbox" name="amenity" value="Furniture">
+            <span>Private office</span> <input type="checkbox" name="amenity" value="Private office">
+            <span>Fan</span>            <input type="checkbox" name="amenity" value="Fan">
+            <span>Floor lamp</span>     <input type="checkbox" name="amenity" value="Floor lamp">
+            <!-- <span>Smth else</span>      <input type="checkbox" name="amenity" value="Other"> -->
+          </div>
+
+
+        <div class="section-slide-heures">
+          <div class="slide" style="flex: 1;">
+            <label for="remoteHours">Remote work hours per week</label><br>
+            <input type="range" id="remoteHours" min="0" max="40" value="0" oninput="document.getElementById('ratingValue').textContent = this.value">
+            <span id="ratingValue">0</span><br><br>
+
+
+            <div class="couleur">
+              <label>Uniform color</label><br>
+              <div class="color-options">
+
+                  <label><input type="radio" name="color" value="#FF0000"> <span class="color-preview" style="background-color: #802828;"></span> Red </label>
+                  <label><input type="radio" name="color" value="#0000FF"> <span class="color-preview" style="background-color: #c4c4c4;"></span> Grey</label>
+                  <label><input type="radio" name="color" value="#008000"> <span class="color-preview" style="background-color: #2c37ce;"></span> Blue</label>
+                  <label><input type="radio" name="color" value="#FF0000"> <span class="color-preview" style="background-color: #00690e;"></span> Green </label>
+                  <label><input type="radio" name="color" value="#0000FF"> <span class="color-preview" style="background-color: #0c0c0c;"></span> Black</label>
+                  <label><input type="radio" name="color" value="#008000"> <span class="color-preview" style="background-color: #ff5e00;"></span> Orange</label>
+
+                <button type="submit"> <i class="fa fa-save"></i> Save record</button><br><br>
+              </div>
+<!--           <div class="couleur">
+            <label for="color">Uniform color</label><br>
+            <input type="color" id="color" class="input-color"> <br>
+            <button type="submit"> <i class="fa fa-save"></i> Save record</button><br><br>
+          </div> -->
+          </div>
+
+
+      </div>
+      </section>
+
+      <hr>
+      <p><b>Additional Info</b></p>
+      <section class="section button-boite" >
+
+
+        <div class="comments-header">
+          <button type="button" id="commentsToggle"> <i class="fa-regular fa-message"></i> Provide overall comment to HR</button>
+        </div>
+        <button id="toggleEntries"> <i class="fa-regular fa-eye"></i> View already entered records</button>
+        <!-- <button type="button" id="downloadBtn">CSV</button>
+        <button type="button" id="downloadLog">Log</button> -->
+        <button type="button" id="submitAllBtn"><i class="fa-solid fa-check"></i> Submit and Exit</button>
+      </section>
+
+    </form>
+  </div>
+
+  <!-- js stff -->
+<script src="logs.js"></script> <!--script a import pour le logger-->
+
+<script>
+  $(document).ready(function () {
+  let formDataList = [];
+  window.currentEditIndex = -1;
+
+
+  const positions = ['Manager', 'Developer', 'Analyst', 'Other'];
+  setupEditableSelectLogging('#position', 'Position', positions);
+
+  setupFocusLogging({
+    '#ID': 'ID',
+    '#Phone': 'Phone',
+    '#startDate': 'Job start date',
+    '#commentsToggle': 'Overall feedback'
+  });
+
+
+  setupDateLogging('#startDate', 'Job start date');
+
+
+  bindKeyLogging('#Phone, #ID, #startDate, #color');
+
+  setupCheckboxLogging('input[name="amenity"]', 'Workplace amenities');
+
+  setupSliderLogging('#remoteHours', 'Remote hours');
+
+  setupRadioLogging('input[name="color"]', 'Uniform color');
+  setupCommentsPopup('#commentsToggle', '#commentsPopup', '#saveComments', '#popupComments', '.page-principale #globalComments');
+
+
+  setupEntriesPopup('#toggleEntries', '#entriespopup', '#closeEntriesPopup', formDataList, refreshEntryList);
+
+
+function setupCSVDownload(selector, dataList, filename = 'entries') {
+    $(selector).on('click', function() {
+        if (!dataList.length) return alert('Aucune donnée à télécharger.');
+
+
+        const now = new Date();
+        const timestamp = now.toISOString().slice(0, 19).replace('T', ' ');
+        const timestampHeader = `---\n${timestamp}\n---`;
+
+
+        const rows = dataList.map(obj => {
+            const id = obj.id || 'N/A';
+            const phone = obj.Phone || 'N/A';
+            const startDate = obj.startDate || 'N/A';
+            const position = obj.position || 'N/A';
+            const amenities = obj.amenity || 'N/A';
+            const remoteHours = obj.remoteHours || '0';
+            const color = obj.color || 'N/A';
+            const hrcomments = obj.hrcomments || 'N/A';
+
+            return `${id},${phone},${startDate},${position},${amenities},${remoteHours},${color},${hrcomments}`;
+        });
+
+
+        const feedbackEntries = dataList.filter(obj => obj.hrcomments && obj.hrcomments.trim())
+            .map(obj => `${obj.id} - ${obj.hrcomments.trim()}`);
+
+        const overallFeedback = feedbackEntries.length > 0
+            ? `\n\nOverall feedback: ${feedbackEntries.join(' ')}`
+            : '';
+
+        const csvContent = timestampHeader + '\n' + rows.join('\n') + overallFeedback;
+
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${filename}_${Date.now()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        logButtonRelease('Download CSV', 'CSV downloaded');
+    });
+}
+
+
+  setupFormSubmit('#form', formDataList, getFormEntry, true);
+
+
+function getFormEntry() {
+  return {
+    id: $('#ID').val(),
+    Phone: $('#Phone').val(),
+    startDate: $('#startDate').val(),
+    position: $('#position').val(),
+    amenity: $('input[name="amenity"]:checked').map(function() { return this.value; }).get().join('; '),
+    remoteHours: $('#remoteHours').val(),
+    color: $('input[name="color"]:checked').val()
+  };
+}
+
+
+
+  function loadEntry(index) {
+    const entry = formDataList[index];
+    window.currentEditIndex = index;
+    $('#ID').val(entry.id);
+    $('#Phone').val(entry.Phone);
+    $('#startDate').val(entry.startDate);
+    $('#position').val(entry.position);
+    $('#remoteHours').val(entry.remoteHours);
+    $(`input[name="color"][value="${entry.color}"]`).prop('checked', true);
+    $('input[name="amenity"]').prop('checked', false);
+    entry.amenity.split('; ').forEach(val => {
+      $(`input[name="amenity"][value="${val}"]`).prop('checked', true);
+    });
+    logNamedAction(`Editing Entry - ID: ${entry.id}`);
+
+  }
+
+  function refreshEntryList() {
+    const $list = $('#entryList').empty();
+    formDataList.forEach((entry, i) => {
+      const $li = $('<li></li>');
+      $('<span></span>').text('# ' + entry.id).appendTo($li);
+      $('<button>Edit</button>').on('click', () => {
+        loadEntry(i);
+        $('#entriespopup').removeClass('show');
+      }).appendTo($li);
+      $list.append($li);
+    });
+  }
+
+
+$('#submitAllBtn').on('click', function () {
+  if (!formDataList.length) return;
+
+  logNamedAction("Submit records clicked");
+
+  if (confirm("Are you sure you want to submit all records and exit?")) {
+    logNamedAction("Submit and exit confirmed");
+
+    const latestEntriesByID = new Map();
+    formDataList.forEach(entry => {
+      latestEntriesByID.set(entry.id, entry);
+    });
+    const deduplicatedEntries = Array.from(latestEntriesByID.values());
+
+
+    const now = new Date();
+    const timestamp = now.toISOString().slice(0, 19).replace('T', ' ');
+    const timestampHeader = `---\n${timestamp}\n---`;
+
+    const rows = deduplicatedEntries.map(obj => {
+      const id = obj.id || 'N/A';
+      const phone = obj.Phone || 'N/A';
+      const startDate = obj.startDate || 'N/A';
+      const position = obj.position || 'N/A';
+      const amenities = obj.amenity || 'N/A';
+      const remoteHours = obj.remoteHours || '0';
+      const color = obj.color || 'N/A';
+
+      return `${id},${phone},${startDate},${position},${amenities},${remoteHours},${color}`;
+    });
+
+const rawGlobalComment = $('#globalComments').val().trim();
+let overallFeedback = '';
+
+if (rawGlobalComment) {
+  const commentLines = rawGlobalComment.split('\n').map(line => line.trim()).filter(line => line);
+
+  const latestEntriesByID = new Map();
+  formDataList.forEach(entry => {
+    latestEntriesByID.set(entry.id, entry);
+  });
+  const deduplicatedEntries = Array.from(latestEntriesByID.values());
+
+  const feedbacks = commentLines.map((comment, i) => {
+    const entry = deduplicatedEntries[i];
+    const id = entry?.id || `?${i+1}`;
+    return `${id}: ${comment}`;
+  });
+
+  overallFeedback = `\n\nOverall feedback: ${feedbacks.join('\n')}`;
+}
+
+
+
+    const csvContent = timestampHeader + '\n' + rows.join('\n') + overallFeedback;
+    const logContent = allLogs.join("\n");
+
+    const zip = new JSZip();
+    const timestamp2 = Date.now();
+    const baseName = "form-HR-" + timestamp2;
+    zip.file(`${baseName}.csv`, csvContent);
+    zip.file(`${baseName}.log`, logContent);
+
+    zip.generateAsync({ type: "blob" }).then(function (content) {
+      const link = $('<a>').attr({
+        href: URL.createObjectURL(content),
+        download: `${baseName}.zip`
+      }).get(0);
+      link.click();
+      URL.revokeObjectURL(link.href);
+
+      logNamedAction("Form - Destroyed");
+    });
+  }
+});
+
+
+
+
+window.refreshEntryList = refreshEntryList;
+$('#downloadLog').on('click', downloadLog);
+startForm();
+});
+</script>
+
+<!--SCRIPT-->
+
+
+</body>
+</html>

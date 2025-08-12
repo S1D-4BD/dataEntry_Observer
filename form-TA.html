@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FORM TA4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> <!--xip sinon bug-->
+
+    <style>
+      body {
+        position:relative;
+        font-size:15px;
+        font-family: "Montserrat", sans-serif;
+      }
+
+        button {
+          margin: 5px;
+          padding: 10px 10px;
+          background-color: #007bff;
+          border-radius: 0.5rem;
+          border-style: none;
+          color: white;
+          cursor: pointer;
+        }
+        button:hover{
+          background: #003874;
+        }
+        .page-principale {
+          position:absolute;
+          left:50%;
+          transform: translateX(-50%);
+        }
+        form {
+          width:32rem;
+        }
+        input, textarea {
+          padding:0.5rem;
+          border-radius: 0.5rem;
+          border-style: none;
+          background-color:#e8e8e8;
+          box-sizing: border-box;
+          margin-bottom: 1rem;
+        }
+
+        .section{
+          margin-left:1rem;
+          margin-bottom: 1rem;
+        }
+        .gen-additionnal{
+          margin-left:1rem;
+          margin-bottom: 2rem;
+        }
+
+        .student-id , .total{
+          padding: 0 1.5rem 0 1.5rem;
+        }
+        .questions{
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content:safe;
+          margin:0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .questions input {
+          width:5rem;
+          margin-right:1rem;
+          padding-left:1rem;
+          padding-right:1rem;
+        }
+
+        textarea {
+          height: 5rem;
+          width:20rem;
+          background-color: #e8e8e8;
+          border-style: none;
+        }
+
+        .groupe-studentfeedback{
+          margin-left: 1.5rem;
+        }
+
+        .comments-popup {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          display: none;
+          z-index: 1000;
+        }
+
+        .comments-popup.show {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .comments-popup-content {
+          background: white;
+          border-radius: 0.5rem;
+          padding: 1rem;
+          width: 90%;
+          max-width: 500px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .comments-popup-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+        }
+
+        .comments-popup-title {
+          font-weight: bold;
+          font-size: 1rem;
+        }
+
+        .comments-close {
+          background: #dc3545;
+          color: white;
+          border: none;
+          border-radius: 50%;
+          width: 25px;
+          height: 25px;
+          cursor: pointer;
+          font-size: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .comments-close:hover {
+          background: #c82333;
+        }
+
+        #popupComments {
+          width: 100%;
+          height: 150px;
+          box-sizing: border-box;
+        }
+
+        .resize {
+          width: fit-content;
+        }
+
+        label {
+          display: block;
+          margin-bottom: 0.25rem;
+        }
+    </style>
+
+
+
+</head>
+<body>
+<h2>FORMULAIRE TEST 4</h2>
+<nav>
+  <a href="form-TA.html">Form TA4</a> |
+  <a href="form-HR.html">Form HR</a> |
+  <a href="form-REG.html">Form REG</a>
+</nav>
+
+
+<div class="comments-popup" id="commentsPopup">
+  <div class="comments-popup-content">
+    <textarea id="popupComments" placeholder="Enter your comments here..."></textarea>
+    <div style="margin-top: 1rem; text-align: right;">
+      <button type="button" id="saveComments" style="background: #28a745;">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="entriespopup" class="comments-popup">
+  <div class="comments-popup-content resize">
+
+    <div class="comments-popup-header">
+      <span class="comments-popup-title">Saved Entries</span>
+      <button class="comments-close" id="closeEntriesPopup">x</button>
+    </div>
+    <ul id="entryList"></ul>
+  </div>
+</div>
+
+<div class="page-principale">
+  <form id="form">
+    <p><b>General Informations</b></p>
+
+    <section class="section">
+      <div class="student-id">
+
+        <label for="ID">Student ID</label>
+        <input type="number" id="ID" autocomplete="off">
+      </div>
+      <div class="questions">
+        <div>
+          <label for="Q1">Q1</label>
+
+          <input type="number" id="Q1" min="0" max="100" >
+        </div>
+        <div>
+          <label for="Q2">Q2</label>
+          <input type="number" id="Q2" min="-100" max="100" >
+        </div>
+        <div>
+          <label for="Q3">Q3</label>
+          <input type="number" id="Q3" min="-100" max="100" >
+        </div>
+      </div>
+
+      <div class="total">
+        <label for="Total">Total grade</label>
+        <input type="number" id="Total" min="-100" max="100" required>
+      </div>
+    </section>
+
+    <hr>
+    <p><b>Feedback Section</b></p>
+    <section class="section">
+      <div class="groupe-studentfeedback">
+        <label for="Comments">Students feedback</label>
+        <textarea id="Comments" placeholder="Enter feedback for the student..."></textarea>
+        <label>
+          <input type="checkbox" id="markAttention"> Mark for attention
+        </label>
+      </div>
+    </section>
+
+    <hr>
+    <p><b>Additional Information</b></p>
+    <section class="gen-additionnal">
+      <button type="submit"><i class="fa fa-save"></i> Save current record</button>
+      <button type="button" id="submitAllBtn"><i class="fa-solid fa-check"></i> Submit and Exit</button>
+      <button type="button" id="commentsToggle"><i class="fa-regular fa-message"></i> Provide overall comment</button>
+      <button id="toggleEntries"><i class="fa-regular fa-eye"></i> View already entered records</button>
+      <textarea id="globalComments" style="display:none;" placeholder="Overall comments..."></textarea>
+    </section>
+  </form>
+</div>
+
+<script src="logs.js"></script>
+
+
+<script>
+
+
+$(document).ready(function () {
+  let studentDataList = [];
+  window.currentEditIndex = -1;
+
+  //WE ARE GOING TO FOCUS ON THESE WIDGES TO ID WE LOOK FOR
+  setupFocusLogging({
+    '#ID': 'ID',
+    '#Q1': 'Q1',
+    '#Q2': 'Q2',
+    '#Q3': 'Q3',
+    '#Total': 'Total grade',
+    '#Comments': 'Students feedback',
+    '#commentsToggle': 'Overall feedback'
+  });
+
+  //KEY LOGS
+  bindKeyLogging('#Comments');
+
+
+  setupNumberInputLogging('#ID', 'ID');
+  setupNumberInputLogging('#Q1', 'Q1');
+  setupNumberInputLogging('#Q2', 'Q2');
+  setupNumberInputLogging('#Q3', 'Q3');
+  setupNumberInputLogging('#total', 'Total grade');
+
+
+  ///CHECK BOX LOGGING
+  setupCheckboxLogging('#markAttention', 'Mark for attention');
+
+  //FOR THE NON GENEREAL COMMENT
+  setupCommentsPopup('#commentsToggle', '#commentsPopup', '#saveComments', '#popupComments', '#globalComments');
+
+  //FOR GLOBAL COMMENT INLOCALSTROGAE
+  setupEntriesPopup('#toggleEntries', '#entriespopup', '#closeEntriesPopup', studentDataList, refreshEntryList);
+
+  //END
+  setupFormSubmit('#form', studentDataList, getFormEntry, true);
+
+
+
+  /////////////// getting entry back /////////
+  function getFormEntry() {
+    return {
+      id: $('#ID').val(),
+      q1: $('#Q1').val(),
+      q2: $('#Q2').val(),
+      q3: $('#Q3').val(),
+      total: $('#Total').val(),
+      feedback: $('#Comments').val().replace(/\r?\n|\r/g, ' ').trim(), //CHANGE SPEC CHARS TO SPACES SINON PAS LISIBLE
+      attention: $('#markAttention').is(':checked') ? 'YES' : 'NO', //IF CHECKED PUT YES, IF NO PUT NO
+      globalComments: $('#globalComments').val().replace(/\r?\n|\r/g, ' ').trim()
+    };
+  }
+
+  ////// putting the fields on the page to edit
+  function loadEntry(index) {
+    const entry = studentDataList[index];
+    window.currentEditIndex = index;
+    $('#ID').val(entry.id);
+    $('#Q1').val(entry.q1);
+    $('#Q2').val(entry.q2);
+    $('#Q3').val(entry.q3);
+    $('#Total').val(entry.total);
+    $('#Comments').val(entry.feedback);
+    $('#markAttention').prop('checked', entry.attention === 'YES');
+    $('#globalComments').val(entry.globalComments);
+
+    logButtonRelease("Editing Entry", `ID: ${entry.id}`); //$log to say we modified ti
+  }
+
+
+  //past entriess
+  function refreshEntryList() {
+    const $list = $('#entryList').empty();
+    studentDataList.forEach((entry, i) => {
+      const $li = $('<li></li>');
+      $('<span></span>').text('# ' + entry.id).appendTo($li);
+      $('<button>Edit</button>').on('click', () => {
+        loadEntry(i);
+        $('#entriespopup').removeClass('show');
+      }).appendTo($li);
+      $list.append($li);
+    });
+  }
+$('#submitAllBtn').on('click', function () {
+  if (!studentDataList.length) return;
+
+  logNamedAction("Submit records clicked");
+
+  if (confirm("Are you sure you want to submit all records and exit?")) {
+    logNamedAction("Submit and exit confirmed");
+
+    const latestEntriesByID = new Map();
+    studentDataList.forEach(entry => {
+      latestEntriesByID.set(entry.id, entry);
+    });
+    const deduplicatedEntries = Array.from(latestEntriesByID.values());
+
+    const now = new Date();
+    const timestamp = now.toISOString().slice(0, 19).replace('T', ' ');
+    const timestampHeader = `---\n${timestamp}\n---`;
+
+    const rows = deduplicatedEntries.map(obj => {
+      const id = obj.id || 'N/A';
+      const q1 = obj.q1 || '0';
+      const q2 = obj.q2 || '0';
+      const q3 = obj.q3 || '0';
+      const total = obj.total || '0';
+      const feedback = obj.feedback || 'N/A';
+      const attention = obj.attention || 'NO';
+
+      return `${id},${q1},${q2},${q3},${total},${attention},${feedback}`;
+    });
+
+    let overallFeedback = '';
+    if (deduplicatedEntries.some(entry => entry.globalComments && entry.globalComments.trim() !== '')) {
+      const feedbacks = deduplicatedEntries
+        .filter(entry => entry.globalComments && entry.globalComments.trim() !== '')
+        .map(entry => `${entry.id}: ${entry.globalComments.trim().replace(/\r?\n|\r/g, ' ')}`);
+      overallFeedback = `\n\nOverall feedback: ${feedbacks.join(' \n ')}`;
+    }
+
+    const csvContent = timestampHeader + '\n' + rows.join('\n') + overallFeedback;
+    const logContent = allLogs.join("\n");
+
+    const zip = new JSZip();
+    const timestamp2 = Date.now();
+    const baseName = "form-TA-" + timestamp2;
+    zip.file(`${baseName}.csv`, csvContent);
+    zip.file(`${baseName}.log`, logContent);
+
+    zip.generateAsync({ type: "blob" }).then(function (content) {
+      const link = $('<a>').attr({
+        href: URL.createObjectURL(content),
+        download: `${baseName}.zip`
+      }).get(0);
+      link.click();
+      URL.revokeObjectURL(link.href);
+
+      logNamedAction("Form - Destroyed");
+    });
+  }
+});
+
+
+  // RESET EVERYTING BUT COMMENT FOR NEXT FORM ENTRY
+  $('#form').on('submit', function() {
+    setTimeout(() => {
+      const savedGlobal = $('#globalComments').val();
+      $('#ID, #q1, #q2, #q3, #total, #comments').val('');
+      $('#markAttention').prop('checked', false);
+      $('#globalComments').val(savedGlobal);
+    }, 10);
+  });
+
+  window.refreshEntryList = refreshEntryList;
+  $('#downloadLog').on('click', downloadLog);
+  startForm();
+});
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conference Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"> <!-- le truc de fontawesome-->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> <!-- le truc zip-->
+
+<style>
+    body {
+        font-family: "Montserrat", sans-serif;
+        font-size: 15px;
+    }
+
+    .page-principale {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    form {
+        width: 32rem;
+    }
+
+    input,textarea,select {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        border-style: none;
+        background-color: rgb(232, 232, 232);
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 1rem;
+    }
+
+    button {
+        margin: 5px;
+        padding: 10px 10px;
+        background-color: #007bff;
+        border-radius: 0.5rem;
+        border-style: none;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover{
+        background: #003874;
+    }
+
+    label {
+
+        display: block;
+        margin-bottom: 0.25rem;
+        }
+
+    .radio-grid {
+        display: grid;
+        grid-template-columns: auto auto;
+        row-gap: 0.5rem;
+        column-gap: 1rem;
+        align-items: top;
+        margin-bottom: 1rem;
+        justify-content: left;
+    }
+    .allergie {
+        display: inline-flex;
+        align-items: top;
+}
+
+    .horizontal-row {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .horizontal-row .field {
+        flex: 1;
+    }
+
+    .count-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        }
+
+    .section {
+        margin-left: 1rem;
+        margin-bottom: 1rem;
+        }
+
+        .comments-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+            }
+
+            .comments-popup.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .comments-popup-content {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            #popupComments {
+            width: 100%;
+            height: 150px;
+            box-sizing: border-box;
+            }
+
+
+</style>
+</head>
+<body>
+
+<h2>Conference Registration</h2>
+<nav>
+    <a href="form-TA.html">Form TA</a> |
+    <a href="form-HR.html">Form HR</a> |
+    <a href="form-REG.html">Form REG</a>
+</nav>
+
+<!-- POPUPglobal -->
+<div id="commentsPopup" class="comments-popup">
+    <div class="comments-popup-content">
+        <textarea id="popupComments" placeholder="Enter your comments here..."></textarea>
+        <div style="margin-top: 1rem; text-align: right;">
+        <button type="button" id="saveComments" style="background: #28a745;">Save</button>
+        </div>
+    </div>
+</div>
+    <div id="entriespopup" class="comments-popup">
+    <div class="comments-popup-content" style="width:fit-content;">
+        <div class="comments-popup-header">
+        <span class="comments-popup-title">Saved Entries</span>
+        <button class="comments-close" id="closeEntriesPopup">x</button>
+        </div>
+        <ul id="entryList"></ul>
+    </div>
+    </div>
+
+
+<div class="page-principale">
+    <form id="form">
+
+        <p><b>General Information</b></p>
+        <section class="section">
+            <div class="horizontal-row">
+                <div class="field">
+                    <label for="id">ID</label>
+                    <input type="text" id="id" required autocomplete="off" >
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required autocomplete="off" >
+                </div>
+            </div>
+
+            <label><b>Meal preference</b></label> <BR>
+            <div class="radio-grid">
+                <span>Meat</span><input type="radio" name="meal" value="Meat" required>
+                <span>Fish</span><input type="radio" name="meal" value="Fish">
+                <span>Pasta (veg)</span> <input type="radio" name="meal" value="Pasta (veg)">
+            </div>
+                <label class="allergie">Allergies<input type="checkbox" id="allergic">
+
+                </label>
+        </section>
+
+    <hr>
+    <p><b>Feedback & Evaluation</b></p>
+        <section class="section">
+            <div class="horizontal-row">
+                <div class="field">
+                    <label for="topic">Topic of interest</label>
+                    <input type="text" id="topic" autocomplete="off" > <!--///////////////combobox -->
+                </div>
+            <div class="field">
+                <label for="rating">Website rating</label>
+                <input type="range" id="rating" min="1" max="5" value="1" oninput="document.getElementById('ratingValue').textContent = this.value">
+                <span id="ratingValue">0</span>
+            </div>
+            </div>
+
+        <div style="display:flex;flex-direction: row;">
+            <div class="count-buttons" style="display: flex;flex-direction: row;margin-right:1rem">
+                <label># of prior versions participated</label>
+                <button type="button" onclick="removeCount(-1)">–</button>
+                <span id="actuel">0</span>
+                <button type="button" onclick="addCount(1)">+</button> <br>
+                <button type="button" onclick="resetCount()">reset</button>
+            </div>
+            <div class="count-buttons"  style="display: flex;flex-direction: row;"">
+                <label for="reminderDate">Next year reminder date </label> <input type="date" id="reminderDate" style="width:10rem">
+            </div>
+        </div>
+        </section>
+
+            <hr>
+            <p><b>Additional Info</b></p>
+            <section class="section">
+
+
+                <button type="submit"> <i class="fa fa-save"></i> Save current record</button>
+                <!-- <button type="button" id="downloadBtn">CSV</button>
+                <button type="button" id="downloadLog">Log</button> -->
+                <button type="button" id="submitAllBtn">
+                    <i class="fa-solid fa-check"></i> Submit All Records
+                </button>
+                <button id="toggleEntries"> <i class="fa-regular fa-eye"></i> View already entered records</button>
+                <button type="button" id="commentsToggle">
+                    <i class="fa-regular fa-message"></i> Provide overall comment
+                    </button>
+                <textarea id="globalComments" name="globalComments" style="display: none;"></textarea>
+
+            </section>
+
+    </form>
+    </div>
+
+    <script src="logs.js"></script>
+
+
+
+    <script>$(document).ready(function () {
+    let formDataList = [];
+    window.currentEditIndex = -1;
+    let csvLines = ["ID,Email,Meal,Allergic,Topic,Rating,PriorParticipations,ReminderDate,GlobalComment"];
+    //these are what we are going to FOCUS we somne click on area to edit (no entry yet)
+    setupFocusLogging({
+        '#id': 'ID', '#email': 'Email',  '#topic': 'Topic',  '#rating': 'Rating',  '#reminderDate': 'Reminder date', '#commentsToggle': 'Overall feedback'
+    });
+
+    //we log a date for the div reminderdate
+    setupDateLogging('#reminderDate', 'Reminder date');
+    //id email and topic are inputs were on écrit
+    bindKeyLogging('#id, #email, #topic');
+    //MEAL is radio input
+    setupRadioLogging('input[name="meal"]', 'Meal');
+    //allergy is checkbox logging
+    setupCheckboxLogging('#allergic', 'Allergic');
+    //rating is a slider login (only onmouseup event sinon trop de logs)
+    setupSliderLogging('#rating', 'Rating');
+    //COMMENTSS
+    setupCommentsPopup('#commentsToggle', '#commentsPopup', '#saveComments', '#popupComments', '#globalComments');
+    //VIEW PAST ENTRY
+    setupEntriesPopup('#toggleEntries', '#entriespopup', '#closeEntriesPopup', formDataList, refreshEntryList);
+    //download cvs
+    setupCSVDownload('#downloadBtn', formDataList, 'form-REG');
+
+
+    setupFormSubmit('#form', formDataList, getFormEntry, true);
+
+    //THE GET FORM ENTRY FOR REG
+    function getFormEntry() {
+        const id = $('#id').val();
+        const email = $('#email').val();
+        const meal = $('input[name="meal"]:checked').val() || "";
+        const allergic = $('#allergic').prop('checked') ? "YES" : "NO";
+        const topic = $('#topic').val();
+        const rating = $('#rating').val();
+        const actuel = $('#actuel').text();
+        const reminderDate = $('#reminderDate').val();
+        const globalComment = $('#globalComments').val().trim().replace(/\r?\n|\r/g, ' ');
+
+        //PUSH
+        const line = `"${id}","${email}","${meal}","${allergic}","${topic}","${rating}","${actuel}","${reminderDate}","${globalComment}"`;
+        csvLines.push(line);
+
+        return { id, email, meal, allergic, topic, rating, actuel, reminderDate, globalComment };
+    }
+
+    function loadEntry(index) {
+        const entry = formDataList[index];
+        window.currentEditIndex = index;
+
+        $('#id').val(entry.id);
+        $('#email').val(entry.email);
+        $('#topic').val(entry.topic);
+        $('#rating').val(entry.rating);
+        $('#ratingValue').text(entry.rating);
+        $('#actuel').text(entry.actuel);
+        $('#reminderDate').val(entry.reminderDate);
+        $('#globalComments').val(entry.globalComment);
+
+        $('input[name="meal"]').prop('checked', false);
+        $(`input[name="meal"][value="${entry.meal}"]`).prop('checked', true);
+        $('#allergic').prop('checked', entry.allergic === "YES");
+
+        logButtonRelease("Editing Entry", `ID: ${entry.id}`);
+    }
+
+    function refreshEntryList() {
+        const list = $('#entryList').empty();
+        $.each(formDataList, function (i, entry) {
+        const li = $('<li>');
+        const span = $('<span>').text(`# ${entry.id}`);
+        const btn = $('<button>').text("Edit").on('click', function () {
+            loadEntry(i);
+            $('#entriespopup').removeClass('show');
+        });
+        li.append(span, btn);
+        list.append(li);
+        });
+    }
+
+    window.addCount = function() {
+        let val = parseInt($('#actuel').text());
+        $('#actuel').text(val + 1);
+        logCounterChange();
+    };
+
+    window.removeCount = function() {
+        let val = parseInt($('#actuel').text());
+        if (val > 0) {
+        $('#actuel').text(val - 1);
+        logCounterChange();
+        }
+    };
+
+    window.resetCount = function() {
+        $('#actuel').text("0");
+        logCounterChange();
+    };
+
+    function logCounterChange() {
+        const value = $('#actuel').text().trim();
+        addToLog("# of prior versions participated", "ButtonRelease", value);
+    }
+
+    //ZIP P
+
+    $('#submitAllBtn').on('click', function () {
+    if (!formDataList.length) return; //IF WE SEND NOTHING WELL nothing
+
+    logNamedAction("Submit records clicked");
+
+    if (confirm("Are you sure you want to submit all records and exit?")) { //this give me time to write logs he
+        logNamedAction("Submit and exit confirmed");
+
+        //modified part to only keep recent log sinon doubles in csv file
+        const latestEntriesByID = new Map(); //WOW MAP HERE IS USEFUL
+        formDataList.forEach(entry => {
+            latestEntriesByID.set(entry.id, entry); //I DIDNT know this datastructure in js, but if in the map object we find a same id, .set() replaces the  ancient id content with its most recent modification
+        });
+        const deduplicatedEntries = Array.from(latestEntriesByID.values()); //latestentris.values() est un iterateur vu quon utilise sur map un for, mais on veux array
+        ////we make csv
+        const now = new Date();
+        const timestamp = now.toISOString().slice(0, 19).replace('T', ' ');
+        const timestampHeader = `---\n${timestamp}\n---`;
+
+        const rows = deduplicatedEntries.map(obj => { //PREPARE DEFAULT ANSWERS OTHEWISE UNDEFINED CHAMPS
+            const id = obj.id || 'N/A';
+            const email = obj.email || 'N/A';
+            const meal = obj.meal || 'N/A';
+            const allergic = obj.allergic || 'NO';
+            const topic = obj.topic || 'N/A';
+            const rating = obj.rating || '0';
+            const actuel = obj.actuel || '0';
+            const reminderDate = obj.reminderDate || 'N/A';
+
+            return `"${id}","${email}","${meal}","${allergic}","${topic}","${rating}","${actuel}","${reminderDate}"`;
+        });
+
+        const feedbackEntries = deduplicatedEntries.filter(obj => obj.globalComment && obj.globalComment.trim()) //PR TT LES ENTRY QUI ONT UN ID ET UN GLOBAL COMMENT
+            .map(obj => `${obj.id} : ${obj.globalComment.trim()}`); //ON CREE du TEXTE, (AVANT TABLEAU, LA STRIN)
+
+            let overallFeedback = '';
+            if (feedbackEntries.length > 0) { //SI LE MAPPING TO STRING N EST PAS VIDE ALORS ON DOIT AJOUTER CES COMMENTS A LA FIN DU CSV
+                overallFeedback = `\n\nOverall feedback: ${feedbackEntries.join('\n')}`;
+            }
+        //WE MAKE THE SINGLE LINE GLOBAL COMMENT
+
+        const csvContent = timestampHeader + '\n' + rows.join('\n') + overallFeedback;
+        const logContent = allLogs.join("\n");
+
+
+        ///make zip gere
+        const zip = new JSZip();
+        const timestamp2 = Date.now();
+        const baseName = "form-REG-" + timestamp2;
+        zip.file(`${baseName}.csv`, csvContent);
+        zip.file(`${baseName}.log`, logContent);
+
+        zip.generateAsync({ type: "blob" }).then(function (content) {
+            const link = $('<a>').attr({
+                href: URL.createObjectURL(content),
+                download: `${baseName}.zip`
+            }).get(0);
+            link.click();
+            URL.revokeObjectURL(link.href);
+
+            logNamedAction("Form - Destroyed");
+        });
+    }
+});
+
+$('#form').on('submit', function() {
+    setTimeout(() => {
+        $('#ratingValue').text("1");
+        $('#actuel').text("0");
+    }, 10);
+});
+    window.refreshEntryList = refreshEntryList;
+    $('#downloadLog').on('click', downloadLog);
+    startForm();
+});
+</script>
+
+
+</body>
+</html>
