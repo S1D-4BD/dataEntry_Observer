@@ -1,0 +1,11 @@
+RecordID,FormType,InitialSaveTime,EditCount,LogLinesCount,UsedWidgetsCount,RecordStartHesitationTime,WidgetsRevisitCount,AverageWidgetSwitchingDelay
+1,conference,22.0,0,48,12,0.0,0,1.1
+2,conference,25.0,0,41,10,1.0,0,1.33
+3,conference,42.0,0,45,14,2.0,0,1.92
+1,employee,21.0,0,31,8,0.0,0,1.67
+2,employee,21.0,0,38,7,2.0,0,1.17
+4,employee,16.0,0,17,9,4.0,0,1.17
+3,employee,5.0,0,5,3,0.0,0,1.0
+5,open,13.0,0,15,9,0.0,0,0.57
+2,open,18.0,0,16,8,1.0,0,1.0
+765,open,16.0,0,22,8,1.0,0,0.71

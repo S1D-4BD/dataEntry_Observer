@@ -1,55 +1,282 @@
 <!DOCTYPE html>
-<html>
-    <head>
-    <title>Form</title>
-    </head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conference Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"> <!-- le truc de fontawesome-->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> <!-- le truc zip-->
+
+  <style>
+  body {
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+  }
+
+  button {
+    margin: 5px;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+  }
+  button:hover{
+    background: #003874;
+  }
+
+  .page-principale {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  form {
+    width: 40rem;
+  }
+
+  input, select, textarea {
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: none;
+    background: #e8e8e8;
+
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+  }
+
+  #position{
+    border-radius: 0.5rem;
+    border: none;
+    background: #e8e8e8;
+  }
+  textarea {
+    height: 5rem;
+  }
+
+  .section {
+    margin: 0 0 2rem 0rem;
+  }
+  .preferences{
+    display:flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content:space-around;
+    margin:0;
+  }
+  .grid-2col {
+    margin:0 3rem 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .radio-options-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.5rem 1.5rem;
+
+    align-items:top;
+    margin-bottom: 1rem;
+  }
+
+  .color-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .color-options input[type="radio"] {
+    width:20px;
+    margin: 2px;
+  }
+  .color-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .color-preview {
+    width: 20px;
+    height: 20px;
+
+    display: inline-block;
+  }
+
+
+  #entryList {
+      display: none;
+      list-style: none;
+      padding: 0.5rem;
+
+      margin: 0;
+      background: white;
+      /*border: 1px solid #ccc; */
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 111;
+    }
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .input-color {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
+    border: none;
+  }
+
+  .section-slide-heures {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .slide, .couleur {
+    flex: 1;
+  }
+
+.comments-toggle {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width:fit-content;
+}
+
+.comments-toggle:hover {
+  background: #e0e0e0;
+}
+
+.comments-toggle.active {
+  background: #e8f4ff;
+  border-color: #007bff;
+}
+
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.comments-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 1000;
+}
+
+.comments-popup.show {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.comments-popup-content {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.comments-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.comments-popup-title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.comments-close {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comments-close:hover {
+  background: #c82333;
+}
+
+#globalComments {
+  width: 100%;
+  height: 150px;
+  box-sizing: border-box;
+}
+
+.button-boite{
+  display:flex;
+  flex-direction: row;
+}
+
+.resize{
+  width:fit-content;
+}
+
+  /**/
+</style>
+</head>
 <body>
-    <h2>Data Entry test</h2>
-
-    <form id="formulaire">
-        <label>TOPIC : <input type="text" id="topic" required></label><br><br>
-        <label>DATA ENTRY ZONE : <input type="text" id="data" required></label><br><br>
-        <button type="submit">Add</button>
-    </form>
-
-    <br>
-    <button id="telecharger">Download CSV</button>
-
-    <script>
-
-    let linesCSV = ["Topic,Data"];
-
-        document.getElementById("formulaire").addEventListener("submit", function(e) {
-        e.preventDefault();
-        const topic = document.getElementById("topic").value;
-        const data = document.getElementById("data").value;
 
 
-
-        const line = `"${topic}","${data}"`;
-        linesCSV.push(line);
-        //RESET, POUR ETRE VIDE
-        e.target.reset();
-        });
-
-        document.getElementById("telecharger").addEventListener("click", function() {
-        const fullCSV = linesCSV.join("\n");
-
-        let content = [fullCSV];
-        let options = {     
-            type: "text/csv" 
-        };
-        let fichier = new Blob(content, options);
+  <h1>Welcome User</h1>
+  <p>This is your landing page.</p>
+<form>
+  <input type="text" placeholder="Enter your code">
+  <button type="submit" id="submit">Submit</button>
+</form>
 
 
-        let link = document.createElement("a");
-        link.href = URL.createObjectURL(fichier);
-        let time = Date.now(); //juust to make each participant unique
-        link.download = "form-TA" + time + ".csv";
-
-        link.click();
-        URL.revokeObjectURL(link.href);
-    });
+<script>
+$("#submit").on("click", function(event) {
+    event.preventDefault();
+    const code = $("input[type='text']").val().trim();
+    if (code == "1") {
+        const url = "form-HR.html";
+        window.location.href = url;
+    }
+    else if (code == "2") {
+        const url = "form-REG.html";
+        window.location.href = url;
+    }
+    else if (code == "3") {
+        const url = "form-TA.html";
+        window.location.href = url;
+    }
+    else {
+        alert("Please enter a valid code.");
+    }
+});
 </script>
 </body>
+
 </html>
